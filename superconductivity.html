@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Superconductivity: Interactive Applications</title>
+<style>
+:root{--bg:#050a1a;--c:#00e5ff;--b:#2f6bff;--t:#e6f1ff;--m:#8fa6c8;--g:rgba(255,255,255,.06);--o:#ff7a3c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:60px;color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#0b1d4a,#050a1a 60%) fixed;color:var(--t);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:rgba(5,10,26,.85);backdrop-filter:blur(10px);border-bottom:1px solid #12306a}
+nav a{color:var(--m);text-decoration:none;font-size:13px;white-space:nowrap;padding:6px 12px;border-radius:20px;border:1px solid transparent}nav a:hover{color:var(--c);border-color:#12306a}
+section{max-width:980px;margin:0 auto;padding:56px 18px}
+h1{font-size:clamp(34px,8vw,72px);letter-spacing:.12em;margin:0;background:linear-gradient(90deg,#fff,var(--c),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px #00e5ff55}
+h2{font-size:clamp(24px,5vw,38px);margin:0 0 6px;color:#fff}h2 i{font-style:normal;color:var(--c);font-size:.5em;letter-spacing:.2em;display:block}
+.sub{color:var(--m);margin:0 0 18px}
+.card{background:var(--g);border:1px solid #ffffff1f;border-radius:18px;padding:16px;backdrop-filter:blur(12px);box-shadow:0 10px 40px #0007,inset 0 0 30px #00e5ff0d}
+svg,canvas{width:100%;height:auto;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-size:14px;color:var(--t);background:linear-gradient(135deg,#0d2a66,#0a1c44);border:1px solid #2f6bff88;border-radius:12px;padding:9px 14px;cursor:pointer;transition:.2s}
+button:hover{box-shadow:0 0 18px #00e5ff66;border-color:var(--c)}button.on{background:linear-gradient(135deg,#00b4d8,#2f6bff);color:#001;font-weight:600}
+.cta{font-size:16px;padding:14px 28px;margin-top:22px;letter-spacing:.1em;background:linear-gradient(135deg,#00e5ff,#2f6bff);color:#001;font-weight:700;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.note{font-size:14px;color:#c4d6f2}.note b{color:var(--c)}.tag{display:inline-block;font-size:12px;color:var(--c);border:1px solid #00e5ff55;border-radius:10px;padding:2px 9px;margin:2px 4px 2px 0}
+.bar{height:10px;border-radius:6px;background:#ffffff14;overflow:hidden;margin:4px 0 10px}.bar>div{height:100%;width:0;transition:width .8s;background:linear-gradient(90deg,var(--b),var(--c))}.bar.h>div{background:linear-gradient(90deg,#ff3c3c,var(--o))}
+input[type=range]{width:100%;accent-color:var(--c)}
+.hero{min-height:88vh;display:flex;flex-direction:column;justify-content:center;text-align:center}.hero p{font-size:clamp(16px,3vw,22px);color:var(--m);margin:10px 0 18px}
+.fl{fill:none;stroke:var(--c);stroke-width:1.6;stroke-dasharray:6 6;animation:fl 1.2s linear infinite;transition:opacity .6s}@keyframes fl{to{stroke-dashoffset:-24}}
+.quiz button{display:block;width:100%;text-align:left;margin:8px 0}.ok{border-color:#2ee59d!important;background:#0b4a36!important}.no{border-color:#ff5a6e!important;background:#4a1220!important}
+.fut{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.fut .card{text-align:center;transition:.3s}.fut .card:hover{transform:translateY(-6px);box-shadow:0 0 30px #00e5ff55}
+blockquote{font-size:clamp(18px,3vw,26px);text-align:center;margin:36px auto 0;max-width:760px;color:#fff;border:0}
+.s{font-size:12px;fill:#9fc3ff}.rot{transform-origin:110px 110px;animation:rot 2s linear infinite;animation-play-state:paused}.run .rot{animation-play-state:running}@keyframes rot{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:0s!important}}
+</style></head><body>
+<nav><a href="#top">Intro</a><a href="#maglev">Maglev</a><a href="#mri">MRI</a><a href="#field">Strong Fields</a><a href="#gen">Generators</a><a href="#chip">Computers</a><a href="#squid">SQUID</a><a href="#science">Explore the Science</a><a href="#quiz">Quiz</a><a href="#future">Future</a></nav>
+
+<section id="top" class="hero"><h1>SUPERCONDUCTIVITY</h1><p>Where electricity flows without resistance.</p>
+<div class="card"><canvas id="intro" width="900" height="260"></canvas>
+<div class="grid"><div class="note"><b>Normal conductor:</b> electrons collide with the lattice, so electrical energy is lost as heat.</div><div class="note"><b>Superconductor:</b> below the critical temperature (T<sub>c</sub>), electrons flow with zero electrical resistance.</div></div></div>
+<div><button class="cta" onclick="location.hash='maglev'">EXPLORE APPLICATIONS</button></div></section>
+
+<section id="maglev"><h2><i>A · APPLICATION</i>Maglev Trains</h2><p class="sub">Press the buttons in order, or in any order.</p>
+<div class="card"><svg id="mg" viewBox="0 0 600 250"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs>
+<g id="mfl"></g><g id="tr" style="transition:transform .8s cubic-bezier(.3,1.4,.5,1)"><rect x="150" y="110" width="300" height="56" rx="26" fill="url(#tg)"/><rect x="190" y="124" width="40" height="18" rx="4" fill="#06162f"/><rect x="250" y="124" width="40" height="18" rx="4" fill="#06162f"/><rect x="310" y="124" width="40" height="18" rx="4" fill="#06162f"/><rect x="170" y="166" width="50" height="14" rx="3" fill="#ff4d6d"/><rect x="380" y="166" width="50" height="14" rx="3" fill="#ff4d6d"/></g>
+<rect x="40" y="198" width="520" height="16" rx="3" fill="#8aa0c0"/><line id="ties" x1="40" x2="560" y1="224" y2="224" stroke="#2f6bff" stroke-width="8" stroke-dasharray="4 20"/>
+<text class="s" x="195" y="104">Train</text><text class="s" x="40" y="168">Superconducting magnets ▸</text><text class="s" x="40" y="194">Aluminium guideway ▸</text>
+<g id="spk"></g></svg>
+<div class="row"><button id="b1" class="on" onclick="mgSet({sc:0,f:0,mv:0})">1 · Normal train</button><button id="b2" onclick="mgSet({sc:1,f:Math.max(mg.f,35)})">2 · Activate superconducting magnets</button><button id="b3" onclick="mgSet({f:Math.min(100,mg.f+20)})">3 · Increase magnetic field</button><button id="b4" onclick="mgSet({mv:!mg.mv})">4 · Start / stop movement</button></div>
+<div class="note">Field strength</div><div class="bar"><div id="mfb"></div></div><div class="note">Contact friction</div><div class="bar h"><div id="mff" style="width:100%"></div></div>
+<p class="note" id="mgmsg"></p></div>
+<div class="grid"><div class="card note"><b>Magnetic levitation</b> means the train is held up by magnetic forces instead of wheels.</div><div class="card note"><b>Superconducting magnets</b> on the train carry very large currents without resistive loss, giving strong fields. Magnetic repulsion with the guideway lifts the train.</div><div class="card note"><b>No contact = less friction</b>, so high speeds are possible with lower energy consumption. <span class="tag">Real-world: Maglev trains</span></div></div></section>
+
+<section id="mri"><h2><i>B · APPLICATION</i>MRI Machines</h2><p class="sub">Slide the patient in, power the magnet, then scan.</p>
+<div class="card"><svg id="mr" viewBox="0 0 600 250"><g id="mrf" style="opacity:0;transition:opacity .8s"></g><rect x="300" y="30" width="230" height="190" rx="40" fill="#10285a" stroke="#2f6bff"/><circle cx="415" cy="125" r="52" fill="#050a1a" stroke="var(--c)" stroke-width="2"/><circle cx="415" cy="125" r="68" fill="none" stroke="#00e5ff" stroke-width="5" stroke-dasharray="3 6" opacity=".6"/>
+<text class="s" x="355" y="24">Superconducting coils</text>
+<g id="pt" style="transition:transform 1.4s"><rect x="20" y="138" width="260" height="10" rx="4" fill="#8aa0c0"/><circle cx="60" cy="124" r="14" fill="#f2c9a5"/><rect x="74" y="114" width="150" height="24" rx="12" fill="#4c8dff"/><rect x="220" y="118" width="40" height="18" rx="9" fill="#f2c9a5"/></g>
+<g><rect x="210" y="0" width="1" height="1"/></g></svg>
+<div class="row"><button onclick="mri.pt()">① Slide patient in</button><button onclick="mri.fld()">② Activate Magnetic Field</button><button onclick="mri.scan()">③ Start scan</button></div>
+<svg id="mrs" viewBox="0 0 200 130" style="max-width:260px;margin:auto;background:#000;border-radius:12px;border:2px solid #2f6bff"><defs><clipPath id="cp"><rect id="cr" x="0" y="0" width="200" height="0"/></clipPath></defs><g clip-path="url(#cp)" fill="none" stroke="#bfe9ff"><ellipse cx="100" cy="65" rx="62" ry="52" stroke-width="3"/><ellipse cx="100" cy="65" rx="50" ry="40" stroke-width="1" opacity=".5"/><path d="M60 50q15-14 30 0t30 0t20 10M60 80q20 14 40 0t40 0M100 20v95" stroke-width="1.5"/><ellipse cx="86" cy="62" rx="7" ry="14" fill="#6aa8ff" stroke="none" opacity=".7"/><ellipse cx="114" cy="62" rx="7" ry="14" fill="#6aa8ff" stroke="none" opacity=".7"/></g><text x="6" y="12" fill="#00e5ff" font-size="9">SIMPLIFIED MRI IMAGE</text></svg>
+<p class="note" id="mrmsg" style="text-align:center"></p></div>
+<div class="grid"><div class="card note"><b>Why superconducting magnets?</b> They create very strong, steady magnetic fields with low energy loss.</div><div class="card note"><b>Why strong fields?</b> A stronger field helps the scanner produce clearer images of the body.</div><div class="card note"><b>Diagnosis:</b> doctors use MRI images to find medical problems inside the body without surgery. <span class="tag">Real-world: hospitals</span></div></div></section>
+
+<section id="field"><h2><i>C · APPLICATION</i>Very Strong Magnetic Fields</h2><p class="sub">Compare the two electromagnets. Drag the current.</p>
+<div class="card"><div class="row"><button id="cb1" class="on" onclick="cmp(0)">Conventional electromagnet</button><button id="cb2" onclick="cmp(1)">Superconducting electromagnet</button></div>
+<svg viewBox="0 0 600 170"><g id="cfl"></g><rect x="230" y="60" width="140" height="50" rx="10" id="coil" fill="#b87333"/><text class="s" x="240" y="140" id="clab">Copper coil: resistance heats the wire</text></svg>
+<div class="note">Current</div><input type="range" id="cur" min="10" max="100" value="50" oninput="cmp()">
+<div class="note">Magnetic field strength <b id="tv"></b></div><div class="bar"><div id="fb"></div></div><div class="note">Energy consumption</div><div class="bar h"><div id="eb"></div></div></div>
+<div class="grid"><div class="card note">A superconducting coil has <b>zero resistance</b>, so it can carry very large currents and produce fields of around <b>20 tesla</b>, with lower energy consumption than conventional electromagnets. <span class="tag">Real-world: research magnets</span></div></div></section>
+
+<section id="gen"><h2><i>D · APPLICATION</i>Superconducting Generators</h2><p class="sub">Activate the generator and light up the city.</p>
+<div class="card" id="gcard"><svg viewBox="0 0 600 220"><circle cx="110" cy="110" r="78" fill="#0b1a3d" stroke="#2f6bff"/><g class="rot"><g id="rotor"><circle cx="110" cy="110" r="52" fill="#10285a" stroke="var(--c)"/><rect x="104" y="60" width="12" height="100" fill="#ff4d6d"/><rect x="60" y="104" width="100" height="12" fill="#2f9dff"/></g></g>
+<line x1="190" y1="110" x2="340" y2="110" stroke="#2f6bff" stroke-width="4"/><line id="ef" x1="190" y1="110" x2="340" y2="110" stroke="#00e5ff" stroke-width="4" stroke-dasharray="4 14" opacity="0" style="animation:fl .5s linear infinite"/>
+<g id="city"></g><text class="s" x="40" y="205">Rotor with magnetic field and coils</text><text class="s" x="400" y="205">City</text></svg>
+<div class="row"><button id="gb" onclick="gen.on()">Activate generator</button><button id="gt1" class="on" onclick="gen.type(0)">Conventional</button><button id="gt2" onclick="gen.type(1)">Superconducting</button></div>
+<div class="note">Size (illustrative)</div><div class="bar"><div id="gs"></div></div><div class="note">Energy loss (illustrative)</div><div class="bar h"><div id="gl"></div></div></div>
+<div class="grid"><div class="card note"><b>How it works:</b> a spinning rotor makes a changing magnetic field, which induces electricity. Superconducting coils carry large currents without resistance.</div><div class="card note"><b>Smaller & efficient:</b> strong fields from superconducting coils allow smaller generators and reduce energy consumption. <span class="tag">Real-world: power plants</span></div></div></section>
+
+<section id="chip"><h2><i>E · APPLICATION</i>Advanced Computers</h2><p class="sub">Zoom into a processor and flip the switch.</p>
+<div class="card"><canvas id="cv" width="900" height="300"></canvas><div class="row"><button id="cm1" class="on" onclick="chip.m(0)">Normal metallic connections</button><button id="cm2" onclick="chip.m(1)">Activate superconductivity</button></div>
+<div class="note">Heat generated</div><div class="bar h"><div id="hb" style="width:90%"></div></div><div class="note">Signal speed</div><div class="bar"><div id="sb" style="width:35%"></div></div></div>
+<div class="grid"><div class="card note">In normal wires, resistance turns electrical energy into heat. With zero resistance, circuits can be <b>faster and more efficient</b>, and heating is reduced, which supports <b>miniaturization</b>. <span class="tag">Real-world: advanced computers</span></div></div></section>
+
+<section id="squid"><h2><i>F · APPLICATION</i>SQUID</h2><p class="sub">Superconducting Quantum Interference Device: change the field and watch the response.</p>
+<div class="card"><svg viewBox="0 0 600 240"><g id="sqf"></g><rect x="200" y="50" width="200" height="130" rx="20" fill="none" stroke="var(--c)" stroke-width="6"/><rect x="190" y="104" width="20" height="22" fill="#050a1a" stroke="#ff4d6d" stroke-width="3"/><rect x="390" y="104" width="20" height="22" fill="#050a1a" stroke="#ff4d6d" stroke-width="3"/><text class="s" x="120" y="100">Josephson junction ▸</text><text class="s" x="415" y="100">◂ Josephson junction</text><text class="s" x="228" y="200">Superconducting loop</text>
+<path id="resp" d="" fill="none" stroke="#7dffb2" stroke-width="2" transform="translate(440 0)"/></svg>
+<div class="row"><button onclick="sq(-1)">− Decrease field</button><button onclick="sq(1)">+ Increase field</button></div><input type="range" id="sqr" min="0" max="300" value="0" oninput="sq()">
+<div class="note">Magnetic flux through loop: <b id="phi"></b> × Φ₀ &nbsp; Output response</div><div class="bar"><div id="sqo"></div></div><canvas id="sqc" width="600" height="110" style="max-height:110px"></canvas></div>
+<div class="grid"><div class="card note"><b>SQUID</b> = Superconducting Quantum Interference Device: a superconducting loop with two Josephson junctions.</div><div class="card note">The output varies repeatedly as magnetic flux changes by one flux quantum (Φ₀), so very tiny changes in field can be measured. It is an <b>ultrasensitive magnetic field measuring instrument</b>. <span class="tag">Real-world: sensing weak fields</span></div></div></section>
+
+<section id="science"><h2><i>EXPLORE THE SCIENCE</i>Temperature & the Meissner Effect</h2><p class="sub">Drag the temperature below the critical temperature.</p>
+<div class="card"><svg id="ms" viewBox="0 0 600 220"><g id="msl"></g><rect x="200" y="140" width="200" height="30" rx="6" id="msc" fill="#8aa0c0"/><g id="mag" style="transition:transform .8s"><rect x="260" y="60" width="80" height="34" rx="5" fill="#ff4d6d"/><text x="291" y="82" font-size="13" fill="#fff">N S</text></g><text class="s" x="206" y="190">Superconductor</text></svg>
+<canvas id="ec" width="900" height="70"></canvas>
+<input type="range" id="tmp" min="10" max="150" value="150" oninput="sci()"><div class="note">Temperature: <b id="tt"></b> K (illustrative T<sub>c</sub> = 92 K) &nbsp;·&nbsp; Resistance: <b id="rr"></b></div><p class="note" id="smsg"></p></div>
+<div class="grid"><div class="card note"><b>Meissner effect:</b> a superconductor expels magnetic field from its interior, so a magnet can float above it.</div><div class="card note"><b>Tap the superconductor</b> to see the magnetic field lines bend around it.</div></div></section>
+
+<section id="quiz"><h2><i>KNOWLEDGE CHECK</i>5-Question Quiz</h2><div class="card quiz" id="qz"></div></section>
+
+<section id="future" style="text-align:center"><h2 style="font-size:clamp(26px,6vw,52px);background:linear-gradient(90deg,#fff,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent">THE FUTURE IS RESISTANCE-FREE</h2>
+<div class="fut"><div class="card">⚡<br><b>Power transmission</b><br><span class="note">Loss-reduced</span></div><div class="card">🚄<br><b>Transportation</b><br><span class="note">Advanced high-speed</span></div><div class="card">🩺<br><b>Medical technology</b><br><span class="note">Improved</span></div><div class="card">💻<br><b>Computing</b><br><span class="note">Advanced</span></div><div class="card">🧲<br><b>Magnets</b><br><span class="note">Powerful technologies</span></div></div>
+<blockquote>“Superconductivity is not just a property of certain materials. It is a gateway to technologies that could transform our future.”</blockquote></section>
+
+<script>
+const $=s=>document.querySelector(s),N='http://www.w3.org/2000/svg';
+function add(p,h){p.insertAdjacentHTML('beforeend',h)}
+/* intro */
+(()=>{const c=$('#intro'),x=c.getContext('2d'),E=[],H=[];for(let l=0;l<2;l++)for(let i=0;i<22;i++)E.push({l,x:Math.random()*800+50,o:Math.random()*6});
+function f(t){x.clearRect(0,0,900,260);x.font='14px system-ui';[[70,'Normal conductor',0],[190,'Superconductor (below Tc)',1]].forEach(([y,n,l])=>{x.fillStyle=l?'#00e5ff':'#ff7a3c';x.fillText(n,50,y-34);x.strokeStyle=l?'#00e5ff88':'#ff7a3c88';x.lineWidth=18;x.beginPath();x.moveTo(50,y);x.lineTo(850,y);x.stroke()});
+E.forEach(e=>{const y=e.l?190:70,sp=e.l?3.2:1.4;e.x+=sp;if(e.x>850)e.x=50;const j=e.l?0:Math.sin(t/60+e.o*9)*6+(Math.random()-.5)*3;x.fillStyle=e.l?'#fff':'#ffd9c2';x.shadowColor=e.l?'#00e5ff':'#ff7a3c';x.shadowBlur=10;x.beginPath();x.arc(e.x,y+j,3.5,0,7);x.fill();x.shadowBlur=0;if(!e.l&&Math.random()<.02)H.push({x:e.x,y:y+j,a:1})});
+H.forEach((h,i)=>{h.y-=.6;h.a-=.015;x.fillStyle=`rgba(255,110,50,${h.a})`;x.beginPath();x.arc(h.x,h.y,5,0,7);x.fill();if(h.a<=0)H.splice(i,1)});requestAnimationFrame(f)}f(0)})();
+/* maglev */
+const mg={sc:0,f:0,mv:0};
+[190,395].forEach(cx=>[16,30,44].forEach(k=>add($('#mfl'),`<path class="fl" d="M${cx-k+25} 180Q${cx+25} ${180+k*1.1} ${cx+k+25} 180" />`)));
+function mgSet(o){Object.assign(mg,o);if(!mg.sc){mg.f=0}const lift=mg.sc?10+mg.f*.45:0;$('#tr').style.transform=`translateY(${mg.mv&&!mg.sc?0:-lift}px)`;$('#mfl').style.opacity=mg.sc?.3+mg.f/140:0;$('#mfb').style.width=(mg.sc?mg.f:0)+'%';$('#mff').style.width=(mg.sc&&mg.f>25?0:100)+'%';
+$('#ties').style.animation=mg.mv?'fl .35s linear infinite':'none';$('#b1').classList.toggle('on',!mg.sc);$('#b2').classList.toggle('on',!!mg.sc);$('#b4').classList.toggle('on',!!mg.mv);
+$('#spk').innerHTML=(mg.mv&&!(mg.sc&&mg.f>25))?'<circle cx="170" cy="198" r="4" fill="#ffb347"/><circle cx="420" cy="198" r="4" fill="#ff7a3c"/>':'';
+$('#mgmsg').innerHTML=!mg.sc?'Normal train: the wheels touch the track, so friction wastes energy.':mg.f>25?'<b>Levitating!</b> Magnetic repulsion lifts the train, with no contact and almost no friction.':'Magnets active. Increase the field to lift the train.'}mgSet({});
+/* mri */
+const mri={p:0,f:0,pt(){mri.p=1;$('#pt').style.transform='translateX(230px)';mri.m()},fld(){mri.f=1;$('#mrf').style.opacity=1;mri.m()},m(){$('#mrmsg').textContent=mri.f?'Strong magnetic field from superconducting coils is on.':mri.p?'Patient is in the scanner. Activate the field.':''},
+scan(){if(!mri.p)mri.pt();if(!mri.f)mri.fld();$('#mrmsg').textContent='Scanning the body…';let t=0;const i=setInterval(()=>{t+=2;$('#cr').setAttribute('height',Math.min(130,t*1.3));if(t>100){clearInterval(i);$('#mrmsg').textContent='Scan complete: doctors can examine the image.'}},40)}};
+[[50,0],[75,0],[100,0]].forEach(([r])=>add($('#mrf'),`<path class="fl" d="M${415-r*1.3} 125C${415-r*2.2} ${125-r*2.4} ${415+r*2.2} ${125-r*2.4} ${415+r*1.3} 125"/><path class="fl" d="M${415-r*1.3} 125C${415-r*2.2} ${125+r*2.4} ${415+r*2.2} ${125+r*2.4} ${415+r*1.3} 125"/>`));
+/* field comparison */
+let cs=0;function cmp(s){if(s!==undefined)cs=s;const I=+$('#cur').value,f=cs?I:I*.12,e=cs?I*.12:I;$('#cb1').classList.toggle('on',!cs);$('#cb2').classList.toggle('on',!!cs);$('#coil').setAttribute('fill',cs?'#7dd3ff':'#b87333');$('#clab').textContent=cs?'Superconducting coil: zero resistance':'Copper coil: resistance heats the wire';$('#fb').style.width=f+'%';$('#eb').style.width=e+'%';$('#tv').textContent=cs?`≈ up to ~20 T scale (${(I*.2).toFixed(0)} T shown)`:'much weaker';
+$('#cfl').innerHTML='';for(let k=1;k<=Math.ceil(f/18);k++)add($('#cfl'),`<path class="fl" d="M230 85C${230-k*20} ${85-k*8} ${370+k*20} ${85-k*8} 370 85"/>`)}cmp(0);
+/* generator */
+const gen={a:0,t:0,on(){gen.a=!gen.a;$('#gcard').classList.toggle('run',gen.a);$('#ef').style.opacity=gen.a?1:0;$('#gb').classList.toggle('on',gen.a);$('#gb').textContent=gen.a?'Stop generator':'Activate generator';gen.w()},type(t){gen.t=t;$('#gt1').classList.toggle('on',!t);$('#gt2').classList.toggle('on',!!t);$('#rotor').style.transform=`scale(${t?.72:1})`;$('#rotor').style.transformOrigin='110px 110px';$('#gs').style.width=t?'55%':'100%';$('#gl').style.width=t?'35%':'100%'},w(){document.querySelectorAll('#city rect.w').forEach(r=>r.setAttribute('fill',gen.a?'#ffe27a':'#16305f'))}};
+[[350,80],[400,50],[450,95],[500,65]].forEach(([x,h])=>{add($('#city'),`<rect x="${x}" y="${180-h}" width="40" height="${h}" fill="#0b1a3d" stroke="#2f6bff"/>`);for(let i=0;i<3;i++)add($('#city'),`<rect class="w" x="${x+6+i*12}" y="${190-h+8*i}" width="8" height="8" fill="#16305f" style="transition:.6s ${i*.2}s"/>`)});gen.type(0);
+/* chip */
+const chip={m:0,E:[],m_(v){chip.m=v;$('#cm1').classList.toggle('on',!v);$('#cm2').classList.toggle('on',!!v);$('#hb').style.width=v?'4%':'90%';$('#sb').style.width=v?'95%':'35%'}};chip.m=function(v){chip.m_(v)};chip.mode=0;chip.m_=function(v){chip.mode=v;$('#cm1').classList.toggle('on',!v);$('#cm2').classList.toggle('on',!!v);$('#hb').style.width=v?'4%':'90%';$('#sb').style.width=v?'95%':'35%'};
+(()=>{const c=$('#cv'),x=c.getContext('2d'),P=[[[80,60],[320,60],[320,150],[560,150]],[[80,240],[260,240],[260,120],[620,120],[620,60],[820,60]],[[420,260],[420,200],[760,200],[760,250],[860,250]]];const L=P.map(p=>p.reduce((a,v,i)=>i?a+Math.hypot(v[0]-p[i-1][0],v[1]-p[i-1][1]):0,0));const pts=[];P.forEach((p,i)=>{for(let k=0;k<8;k++)pts.push({i,d:Math.random()*L[i]})});
+const at=(i,d)=>{const p=P[i];for(let j=1;j<p.length;j++){const s=Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]);if(d<=s)return[p[j-1][0]+(p[j][0]-p[j-1][0])*d/s,p[j-1][1]+(p[j][1]-p[j-1][1])*d/s];d-=s}return p[p.length-1]};
+function f(){x.clearRect(0,0,900,300);x.strokeStyle='#1a3a7a';x.strokeRect(20,10,860,280);x.fillStyle='#0b1a3d';x.fillRect(380,100,140,100);x.fillStyle='#8fa6c8';x.font='13px system-ui';x.fillText('CPU',432,155);
+const sc=chip.mode;P.forEach(p=>{x.strokeStyle=sc?'#00e5ff77':'#b87333';x.lineWidth=8;x.beginPath();p.forEach((v,j)=>j?x.lineTo(...v):x.moveTo(...v));x.stroke()});
+pts.forEach(q=>{q.d=(q.d+(sc?4.5:1.2))%L[q.i];const[a,b]=at(q.i,q.d),j=sc?0:(Math.random()-.5)*5;x.fillStyle='#fff';x.shadowColor=sc?'#00e5ff':'#ff7a3c';x.shadowBlur=8;x.beginPath();x.arc(a,b+j,3.5,0,7);x.fill();x.shadowBlur=0;if(!sc){const g=x.createRadialGradient(a,b,0,a,b,16);g.addColorStop(0,'rgba(255,100,40,.35)');g.addColorStop(1,'rgba(255,100,40,0)');x.fillStyle=g;x.fillRect(a-16,b-16,32,32)}});requestAnimationFrame(f)}f()})();
+/* squid */
+function sq(d){const r=$('#sqr');if(d)r.value=Math.max(0,Math.min(300,+r.value+d*15));const p=r.value/100,o=Math.abs(Math.cos(Math.PI*p));$('#phi').textContent=p.toFixed(2);$('#sqo').style.width=o*100+'%';$('#sqf').innerHTML='';const n=Math.round(p*3)+(p>0?1:0);for(let i=0;i<Math.min(9,n*2);i++)add($('#sqf'),`<circle cx="${230+(i%4)*45}" cy="${80+Math.floor(i/4)*40}" r="${4+p}" fill="#00e5ff" opacity=".8"/>`);
+const c=$('#sqc'),x=c.getContext('2d');x.clearRect(0,0,600,110);x.strokeStyle='#7dffb2';x.beginPath();for(let i=0;i<=600;i++){const y=100-90*Math.abs(Math.cos(Math.PI*i/200));i?x.lineTo(i,y):x.moveTo(i,y)}x.stroke();x.fillStyle='#ff4d6d';x.beginPath();x.arc(p*200,100-90*o,6,0,7);x.fill();x.fillStyle='#9fc3ff';x.fillText('Output vs flux (Φ₀ = 1 per 200 px)',8,12)}sq();
+/* science */
+function sci(){const T=+$('#tmp').value,s=T<92;$('#tt').textContent=T;$('#rr').textContent=s?'0 Ω (superconducting)':'> 0 (normal)';$('#mag').style.transform=s?'translateY(-30px)':'translateY(32px)';$('#msc').setAttribute('fill',s?'#00b4d8':'#8aa0c0');$('#msl').innerHTML='';for(let k=1;k<=4;k++)add($('#msl'),s?`<path class="fl" d="M${300-k*25} 94C${300-k*50} 60 ${200-k*20} 120 ${120} 140"/><path class="fl" d="M${300+k*25} 94C${300+k*50} 60 ${400+k*20} 120 ${480} 140"/>`:`<path class="fl" d="M${300-k*12} 94L${300-k*12} 150"/><path class="fl" d="M${300+k*12} 94L${300+k*12} 150"/>`);$('#smsg').innerHTML=s?'<b>Below T<sub>c</sub>:</b> resistance is zero and the field is expelled (Meissner effect), so the magnet floats.':'<b>Above T<sub>c</sub>:</b> the material behaves like an ordinary conductor and field passes through.'}
+$('#msc').onclick=()=>$('#tmp').value=40,sci();$('#msc').addEventListener('click',sci);
+(()=>{const c=$('#ec'),x=c.getContext('2d'),E=Array.from({length:30},(_,i)=>({x:i*30,o:Math.random()*6}));function f(t){const s=+$('#tmp').value<92;x.clearRect(0,0,900,70);x.fillStyle='#9fc3ff';x.font='13px system-ui';x.fillText(s?'Electrons flowing in an orderly way':'Electrons scattering and losing energy',8,14);E.forEach(e=>{e.x=(e.x+(s?3:1))%900;x.fillStyle=s?'#00e5ff':'#ffb085';x.beginPath();x.arc(e.x,s?42:42+Math.sin(t/50+e.o*9)*14,4,0,7);x.fill()});requestAnimationFrame(f)}f(0)})();
+/* quiz */
+const Q=[['What happens to a superconductor’s electrical resistance below its critical temperature?',['It doubles','It becomes zero','It stays the same'],1,'Below T<sub>c</sub> the electrical resistance drops to zero.'],['Why are superconducting magnets used in MRI?',['They produce strong fields with low energy loss','They make the patient lighter','They remove the need for a scanner'],0,'Zero resistance allows strong magnetic fields with low energy consumption.'],['Why does a superconducting Maglev train float?',['Wheels spin faster','Magnetic repulsion lifts it above the guideway','Air is pumped underneath'],1,'Magnetic repulsion lifts the train, so there is no contact and less friction.'],['What is a SQUID used for?',['Measuring extremely weak magnetic fields','Generating 20 T fields','Cooling computers'],0,'A SQUID is an ultrasensitive magnetic field measuring instrument.'],['What is the Meissner effect?',['Resistance increases','Expulsion of magnetic field from a superconductor','Heating of a wire'],1,'A superconductor expels magnetic field from its interior.']];
+let qi=0,sc=0;function qr(){const q=Q[qi],z=$('#qz');if(!q){z.innerHTML=`<h3>Score: ${sc} / ${Q.length}</h3><p class="note">${sc>=4?'Superb!':'Revisit the demos and try again.'}</p><button onclick="qi=0;sc=0;qr()">Retry</button>`;return}
+z.innerHTML=`<div class="note">Question ${qi+1} of ${Q.length}</div><h3>${q[0]}</h3>`+q[1].map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')+'<p class="note" id="ex"></p>';z.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;z.querySelectorAll('button').forEach(x=>{x.disabled=1;if(+x.dataset.i===q[2])x.classList.add('ok')});if(i!==q[2])b.classList.add('no');else sc++;$('#ex').innerHTML=(i===q[2]?'✅ Correct. ':'❌ Incorrect. ')+q[3]+'<br><button onclick="qi++;qr()">Next ▸</button>'})}qr();
+</script></body></html>
